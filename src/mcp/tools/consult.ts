@@ -7,6 +7,7 @@ import type { BrowserSessionConfig, SessionModelRun } from "../../sessionStore.j
 import { sessionStore } from "../../sessionStore.js";
 import { resolveRemoteServiceConfig } from "../../remote/remoteServiceConfig.js";
 import { createRemoteBrowserExecutor } from "../../remote/client.js";
+import { createGeminiWebExecutor } from "../../gemini-web/index.js";
 import type { BrowserSessionRunnerDeps } from "../../browser/sessionRunner.js";
 
 async function readSessionLogTail(sessionId: string, maxBytes: number): Promise<string | null> {
@@ -356,6 +357,10 @@ export function registerConsultTool(server: McpServer): void {
             host: resolvedRemote.host,
             token: resolvedRemote.token,
           }),
+        };
+      } else if (resolvedEngine === "browser" && runOptions.model?.startsWith("gemini")) {
+        browserDeps = {
+          executeBrowser: createGeminiWebExecutor({}),
         };
       }
 
