@@ -18,7 +18,8 @@
 
 ### Fixed
 
-- Bridge: keep generated Codex/Claude MCP config snippets clean on stdout so redirecting `oracle bridge claude-config --local-browser > .mcp.json` produces valid JSON.
+- MCP: fix gemini browser model routing in the consult tool — `gemini-*` models with `engine: "browser"` now correctly use the built-in Gemini Web executor instead of requiring a remote host. (#157)
+
 
 ## 0.10.0 — 2026-05-04
 
